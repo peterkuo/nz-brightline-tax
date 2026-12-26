@@ -44,3 +44,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nz-brightline-tax
 ## 已知限制與下一步
 - 本機試算未涵蓋商業／農地特殊分類、複雜信託（trust）或部分土地分割建案之合約起算細節，亦未計入 ACC earner levy。
 - 下一步：由 GH 發布員完成遠端建倉、推送、Pages 啟用與 `directory-queue` 投遞；轉正（移除 `Beta`）前可補齊全 18 語系 UI 與 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T23:57:25.236Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/nz-brightline-tax（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/nz-brightline-tax/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs nz-brightline-tax --sync --queue` 投遞至 `webApps` 待合批收錄。
