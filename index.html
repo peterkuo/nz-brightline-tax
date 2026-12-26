@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="NZ Bright-line Tax Check — verify New Zealand's IRD 2-year bright-line property test (from July 2024), main home exclusion, and estimated taxable capital gain at NZ marginal tax rates.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NZ Bright-line Tax Check">
+  <meta property="og:description" content="Verify New Zealand's 2-year bright-line property test, main home exclusion, and estimated marginal tax offline.">
+  <title>NZ Bright-line Tax Check</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">NZ Bright-line Tax Check</strong>
+          <span class="region-badge" data-text="regionBadge">NZ Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help &amp; NZ Rules" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Estimated bright-line income tax</span>
+        <span id="statusPill" class="status-pill" data-status="taxable">Taxable under 2-yr rule</span>
+      </div>
+      <div class="hero-metric">
+        <output id="taxDueValue" dir="ltr">$0</output>
+        <span id="heroSub" class="sub-metric"></span>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-pair">
+          <span class="muted" data-text="afterTaxLabel">Net gain after bright-line tax</span>
+          <strong id="afterTaxValue" class="num" dir="ltr">$0</strong>
+        </div>
+        <div class="meta-pair">
+          <span class="muted" data-text="safeDateLabel">First tax-free sale date (2 yrs + 1d)</span>
+          <strong id="safeDateValue" class="num" dir="ltr">2026-09-16</strong>
+        </div>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <span class="muted" data-text="timelineHeading">2-year bright-line timeline</span>
+          <span id="timelineCounter" class="num muted" dir="ltr"></span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="timelineSvg" viewBox="0 0 600 84" role="img" aria-label="2-year bright-line timeline"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="section-head">
+        <h2 class="section-title" data-text="timelineTitle">2-Year Bright-line &amp; Exclusion Check</h2>
+        <button id="jumpSafeDate" type="button" class="pill-action" data-text="jumpSafeDate">Test safe date</button>
+      </div>
+
+      <div class="date-grid">
+        <div class="field">
+          <label for="startDate" class="label" data-text="startDateLabel">Bright-line start date (LINZ title / settlement)</label>
+          <input id="startDate" type="date" value="2024-09-15">
+        </div>
+        <div class="field">
+          <label for="endDate" class="label" data-text="endDateLabel">Bright-line end date (sale agreement signed)</label>
+          <input id="endDate" type="date" value="2026-03-10">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="mainHomeHeading">Main Home Exclusion Check</span>
+        <div class="check-list">
+          <button id="chkArea" type="button" class="check-btn" role="switch" aria-checked="false">
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+            </span>
+            <span data-text="chkAreaLabel">&gt;50% of property area used as your main home</span>
+          </button>
+          <button id="chkTime" type="button" class="check-btn" role="switch" aria-checked="false">
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+            </span>
+            <span data-text="chkTimeLabel">Lived there as main home &gt;50% of the period</span>
+          </button>
+          <button id="chkLimit" type="button" class="check-btn" role="switch" aria-checked="true">
+            <span class="check-box" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>
+            </span>
+            <span data-text="chkLimitLabel">Not used twice in past 2 yrs &amp; no regular pattern</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="specialHeading">Special transfer exemption</span>
+        <div class="seg-row" role="group">
+          <button type="button" class="seg-btn" data-exemption="none" data-text="exNone">Standard sale</button>
+          <button type="button" class="seg-btn" data-exemption="inherited" data-text="exInherited">Inherited</button>
+          <button type="button" class="seg-btn" data-exemption="rollover" data-text="exRollover">Rollover / Relationship</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card gain-card">
+      <h2 class="section-title" data-text="gainHeading">Capital Gain &amp; Marginal Tax (NZD)</h2>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="purchasePrice" class="label" data-text="purchaseLabel">Purchase price (NZD)</label>
+          <input id="purchasePrice" type="number" inputmode="numeric" min="0" max="50000000" step="5000" value="850000">
+        </div>
+        <div class="field">
+          <label for="salePrice" class="label" data-text="saleLabel">Sale price (NZD)</label>
+          <input id="salePrice" type="number" inputmode="numeric" min="0" max="50000000" step="5000" value="960000">
+        </div>
+        <div class="field">
+          <label for="deductibleCosts" class="label" data-text="costsLabel">Deductible costs &amp; improvements</label>
+          <input id="deductibleCosts" type="number" inputmode="numeric" min="0" max="20000000" step="1000" value="28000">
+        </div>
+        <div class="field">
+          <label for="otherIncome" class="label" data-text="otherIncomeLabel">Other annual taxable income (NZD)</label>
+          <input id="otherIncome" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="85000">
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdGain">Net capital gain</span>
+          <strong id="bdGain" class="num" dir="ltr">$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdTaxableGain">Taxable bright-line gain</span>
+          <strong id="bdTaxableGain" class="num" dir="ltr">$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdBracket">Top NZ tax bracket</span>
+          <strong id="bdBracket" class="num" dir="ltr">33.0%</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdEffective">Effective rate on gain</span>
+          <strong id="bdEffective" class="num accent-text" dir="ltr">0.0%</strong>
+        </div>
+      </div>
+
+      <div id="bracketWrap" class="bracket-wrap">
+        <span class="muted" data-text="bracketBarLabel">NZ 2025–2026 progressive tax slices on gain</span>
+        <div id="bracketBar" class="bracket-bar" aria-label="Progressive tax brackets"></div>
+        <div id="bracketLegend" class="bracket-legend" dir="ltr"></div>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; NZ Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">New Zealand (NZ) Rules &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="nz-brightline-tax.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-brightline-tax&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
